@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Portfolio</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8faff;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 25px;
+      border-bottom: 1px solid #eaeaea;
+      z-index: 1000;
+    }
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #312d34;
+    }
+
+    /* Hero with background */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+      background: 
+        linear-gradient(rgba(64, 50, 75, 0.8), rgba(76, 93, 97, 0.7)),
+        url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=80')
+        no-repeat center/cover;
+    }
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      animation: fadeIn 2s ease;
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      animation: fadeIn 3s ease;
+    }
+    .btn {
+      background: #fff;
+      color: #362e3d;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .btn:hover {
+      background: #f1eaff;
+      transform: translateY(-3px);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #544c5a;
+      position: relative;
+    }
+    section h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #49464d;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Alternating backgrounds */
+    #about, #projects {
+      background: #181717;
+      border-radius: 20px;
+      padding: 60px 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      margin-bottom: 60px;
+    }
+
+    /* About */
+    #about p {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Skills */
+    #skills ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    #skills li {
+      background: linear-gradient(135deg, #524e56, #696d6e);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: transform 0.3s;
+    }
+    #skills li:hover {
+      transform: scale(1.05);
+    }
+
+    /* Projects - glass effect */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .project {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .project:hover {
+      box-shadow: 0 8px 20px rgba(123, 44, 191, 0.2);
+      transform: translateY(-5px);
+    }
+    .project h3 {
+      margin-bottom: 10px;
+      color: #705786;
+    }
+    .project p {
+      color: #444;
+    }
+
+    /* Contact */
+    #contact {
+      background: linear-gradient(135deg, #00b4d8, #564d5e);
+      color: #fff;
+      border-radius: 20px;
+      padding: 60px 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      background: #fff;
+      color: #403847;
+      border: none;
+      padding: 12px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      background: #f1f1f1;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <h1>VARUN</h1>
+    <p>Full Stack Developer | Crafting Aesthetic & Scalable Solutions</p>
+    <a href="#projects"><button class="btn">Explore My Work</button></a>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I’m a passionate full-stack developer with an eye for design and a love for creating intuitive, 
+      aesthetic, and user-friendly digital experiences. 
+      My focus is blending clean code with visually appealing interfaces.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+      <li>React</li>
+      <li>Node.js</li>
+      <li>Express</li>
+      <li>MongoDB</li>
+      <li>UI/UX Design</li>
+    </ul>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <h3>Creative Portfolio</h3>
+        <p>A personal website showcasing projects with glassmorphism aesthetics.</p>
+      </div>
+      <div class="project">
+        <h3>Modern E-Commerce</h3>
+        <p>An online shopping platform with responsive design and secure checkout.</p>
+      </div>
+      <div class="project">
+        <h3>Productivity Dashboard</h3>
+        <p>A web app for managing tasks, notes, and schedules with a clean UI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 VARUN </p>
+  </footer>
+
+</body>
+</html>
